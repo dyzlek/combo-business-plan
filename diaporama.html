@@ -143,19 +143,49 @@ body.has3d .plan2d{display:none}
 body.has3d .deco3d{display:block}
 .merci3d{position:absolute;right:50px;bottom:46px;margin:0}
 .lbl3d{position:absolute;transform:translate(-50%,-100%);font:800 12.5px var(--body);background:var(--ink);color:var(--mustard);padding:5px 9px;border-radius:7px;white-space:nowrap;pointer-events:none}
-/* apparition des diapos */
-.slide.active{animation:slideIn .45s cubic-bezier(.2,.7,.2,1)}
-.slide.active .body>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
-.slide.active .body>*:nth-child(2){animation-delay:.08s}.slide.active .body>*:nth-child(3){animation-delay:.16s}
-.slide.active .grid>.card,.slide.active .week>.day,.slide.active .timeline>.step{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-.slide.active .grid>.card:nth-child(2),.slide.active .week>.day:nth-child(2),.slide.active .timeline>.step:nth-child(2){animation-delay:.07s}
-.slide.active .grid>.card:nth-child(3),.slide.active .week>.day:nth-child(3),.slide.active .timeline>.step:nth-child(3){animation-delay:.14s}
-.slide.active .grid>.card:nth-child(4),.slide.active .week>.day:nth-child(4),.slide.active .timeline>.step:nth-child(4){animation-delay:.21s}
-.slide.active .week>.day:nth-child(5),.slide.active .timeline>.step:nth-child(5){animation-delay:.28s}
-.slide.active .week>.day:nth-child(6){animation-delay:.35s}.slide.active .week>.day:nth-child(7){animation-delay:.42s}
-@keyframes slideIn{from{opacity:0}to{opacity:1}}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.slide.active,.slide.active *{animation:none!important}}
+/* transitions entre diapos et apparitions */
+@property --sweep{syntax:"<angle>";inherits:false;initial-value:360deg}
+.slide.active{z-index:2;animation:slideIn .5s cubic-bezier(.45,0,.2,1) both}
+.slide.leaving{display:flex;z-index:1}
+.slide.leaving>:not(.strip):not(.awning){animation:contentOut .3s cubic-bezier(.4,0,1,1) both}
+.slide.active>h2{animation:titleIn .6s cubic-bezier(.2,.75,.2,1) both}
+.slide.active .body>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.06s + var(--i,0)*.08s)}
+.slide.active .grid>.card,.slide.active .swot>.card,.slide.active .menu>.card{animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.12s + var(--i,0)*.08s)}
+.slide.active .week>.day,.slide.active .timeline>.step{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.12s + var(--i,0)*.06s)}
+.slide.active tbody tr{animation:rowIn .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.18s + var(--i,0)*.04s)}
+.slide.active .legend>*{animation:fadeIn .4s both;animation-delay:calc(.5s + var(--i,0)*.05s)}
+.slide.active .timeline::before{transform-origin:left;animation:growX .9s .1s cubic-bezier(.3,.7,.2,1) both}
+.slide.active .step .dot{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.2s + var(--i,0)*.12s)}
+.slide.active .tag,.slide.active .avatar{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.3s + var(--i,0)*.08s)}
+.slide.active .hbar{animation:wipe .9s .15s cubic-bezier(.3,.7,.2,1) both}
+.slide.active #barRessources{animation-delay:.4s}
+.donut::before{content:"";position:absolute;inset:-16px;border-radius:50%;background:conic-gradient(#0000 var(--sweep),var(--bg) 0);z-index:2;pointer-events:none}
+.slide.active .donut::before{animation:sweep 1s .15s cubic-bezier(.3,.7,.2,1) both}
+.slide.active svg .gy{transform-box:fill-box;transform-origin:50% 100%;animation:growY .7s cubic-bezier(.2,.8,.2,1) both}
+.slide.active svg .gx{transform-box:fill-box;transform-origin:0 50%;animation:growX .8s .2s cubic-bezier(.2,.8,.2,1) both}
+.slide.active svg .pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.slide.active svg .draw{stroke-dasharray:1;animation:draw 1.2s .1s cubic-bezier(.4,.1,.3,1) both}
+.slide.active svg .fade{animation:fadeIn .6s both}
+.slide.active .awning{animation:drop .6s cubic-bezier(.2,.8,.2,1) both}
+.slide.active.cover>:not(.awning):not(.foot):not(.notes){animation:rise .65s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.12s + var(--i,0)*.09s)}
+.slide.newpart .strip span.on{animation:tabOn .7s cubic-bezier(.2,.7,.2,1) both}
+#prog{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--ink);z-index:5;transition:width .6s cubic-bezier(.3,.7,.2,1);pointer-events:none}
+@keyframes slideIn{from{opacity:0}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes contentOut{to{opacity:0;transform:translateX(calc(var(--dx,46px) * -.8))}}
+@keyframes titleIn{from{opacity:0;transform:translateX(var(--dx,46px))}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px) scale(.98);box-shadow:0 0 0 var(--ink)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-14px)}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes growY{from{transform:scaleY(0)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes wipe{from{clip-path:inset(-14px 100% -14px -14px)}to{clip-path:inset(-14px -14px -14px -14px)}}
+@keyframes sweep{from{--sweep:0deg}to{--sweep:360deg}}
+@keyframes drop{from{transform:translateY(-100%)}}
+@keyframes tabOn{from{background:transparent;color:#9a8c7b}}
+@media (prefers-reduced-motion:reduce){.slide.active,.slide.active *,.slide.active *::before,.slide.leaving *{animation:none!important}#prog{transition:none}}
 /* notes et aide */
 #notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#000e;color:#f4ecdd;padding:18px 28px;font-size:17px;line-height:1.5;display:none;border-top:3px solid var(--mustard);z-index:10}
 #notes.show{display:block}
@@ -163,7 +193,8 @@ body.has3d .deco3d{display:block}
 #counter{position:fixed;right:14px;bottom:10px;font-size:12px;color:#a8998a;z-index:11}
 #help{position:fixed;left:14px;bottom:10px;font-size:12px;color:#a8998a;z-index:11;transition:opacity 1s}
 @media print{
-  .slide.active,.slide.active *{animation:none!important}
+  .slide.active,.slide.active *,.slide.active *::before{animation:none!important}
+  #prog{display:none}
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;background:var(--bg)}
   #viewport{position:static;display:block}
@@ -175,7 +206,7 @@ body.has3d .deco3d{display:block}
 </style>
 </head>
 <body>
-<div id="viewport"><div id="stage">
+<div id="viewport"><div id="stage"><div id="prog"></div>
 
 <!-- 1 ─ COUVERTURE -->
 <section class="slide cover" data-cles="Bonjour, nos deux noms · COMBO : restaurant + salle de jeux vidéo + matchs · à {ville} · nous cherchons un financement" data-who="1" data-time="0:30">
@@ -971,10 +1002,11 @@ stacked("barRessources", "legRessources", [
   el("line", {x1:40, y1:top+H, x2:600, y2:top+H, stroke:"#1b1712", "stroke-width":3}, s);
   ca.forEach((v, i) => {
     const h = v / max * H, x = x0 + i * (bw + gap);
-    el("rect", {x:x+5, y:top+H-h+5, width:bw, height:h-5, rx:8, fill:"#1b1712"}, s); el("rect", {x, y:top+H-h, width:bw, height:h, rx:8, fill:C.mustard, stroke:"#1b1712", "stroke-width":3}, s);
-    el("text", {x:x+bw/2, y:top+H-h-12, fill:C.cream, "text-anchor":"middle", "font-family":"Anton,Impact", "font-size":30}, s, fmt(v) + " k€");
+    const d = `animation-delay:${i * 0.12}s`;
+    el("rect", {x:x+5, y:top+H-h+5, width:bw, height:h-5, rx:8, fill:"#1b1712", class:"gy", style:d}, s); el("rect", {x, y:top+H-h, width:bw, height:h, rx:8, fill:C.mustard, stroke:"#1b1712", "stroke-width":3, class:"gy", style:d}, s);
+    el("text", {x:x+bw/2, y:top+H-h-12, fill:C.cream, "text-anchor":"middle", "font-family":"Anton,Impact", "font-size":30, class:"count fade", style:`animation-delay:${0.3 + i * 0.12}s`}, s, fmt(v) + " k€");
     const hr = rn[i] / max * H;
-    el("rect", {x:x+bw*0.3, y:top+H-hr, width:bw*0.4, height:hr, rx:4, fill:C.sage, stroke:"#1b1712", "stroke-width":2}, s);
+    el("rect", {x:x+bw*0.3, y:top+H-hr, width:bw*0.4, height:hr, rx:4, fill:C.sage, stroke:"#1b1712", "stroke-width":2, class:"gy", style:`animation-delay:${0.5 + i * 0.12}s`}, s);
     el("text", {x:x+bw/2, y:top+H+30, fill:C.muted, "text-anchor":"middle", "font-family":"Inter,Arial", "font-size":16}, s, "Année " + (i+1));
   });
   el("rect", {x:40, y:4, width:14, height:14, fill:C.mustard, rx:3, stroke:"#1b1712"}, s); el("text", {x:60, y:16, fill:C.muted, "font-size":13, "font-family":"Inter,Arial"}, s, "Chiffre d'affaires");
@@ -985,12 +1017,12 @@ stacked("barRessources", "legRessources", [
 (function(){
   const s = document.getElementById("chartSeuil"), W = 420, x0 = 10, min = 30, max = 72, X = v => x0 + (v - min) / (max - min) * W;
   el("rect", {x:x0, y:34, width:W, height:16, rx:8, fill:"#fffaf1", stroke:"#1b1712", "stroke-width":2}, s);
-  el("rect", {x:x0, y:34, width:X(45.6)-x0, height:16, rx:8, fill:"#f6c4b8", stroke:"#1b1712", "stroke-width":2}, s);
-  el("line", {x1:X(45.6), y1:22, x2:X(45.6), y2:62, stroke:C.tomato, "stroke-width":3}, s);
+  el("rect", {x:x0, y:34, width:X(45.6)-x0, height:16, rx:8, fill:"#f6c4b8", stroke:"#1b1712", "stroke-width":2, class:"gx"}, s);
+  el("line", {x1:X(45.6), y1:22, x2:X(45.6), y2:62, stroke:C.tomato, "stroke-width":3, class:"fade", style:"animation-delay:.7s"}, s);
   el("text", {x:X(45.6), y:16, fill:C.tomato, "text-anchor":"middle", "font-size":13, "font-weight":700, "font-family":"Inter,Arial"}, s, "seuil : 46");
   el("text", {x:x0, y:80, fill:C.muted, "font-size":12, "font-family":"Inter,Arial"}, s, "30 clients/jour");
-  [[50,"An 1 : 50",80],[60,"An 2 : 60",16],[66,"An 3 : 66",80]].forEach(([v, l, y]) => {
-    el("circle", {cx:X(v), cy:42, r:9, fill:C.mustard, stroke:"#1b1712", "stroke-width":2.5}, s);
+  [[50,"An 1 : 50",80],[60,"An 2 : 60",16],[66,"An 3 : 66",80]].forEach(([v, l, y], k) => {
+    el("circle", {cx:X(v), cy:42, r:9, fill:C.mustard, stroke:"#1b1712", "stroke-width":2.5, class:"pop", style:`animation-delay:${0.8 + k * 0.15}s`}, s);
     el("text", {x:X(v), y, fill:C.cream, "text-anchor":"middle", "font-size":13, "font-family":"Inter,Arial"}, s, l);
   });
 })();
@@ -1005,13 +1037,13 @@ stacked("barRessources", "legRessources", [
     el("line", {x1:x0, y1:Y(v), x2:x0+W, y2:Y(v), stroke:v === 0 ? C.tomato : C.line, "stroke-width":v === 0 ? 2 : 1, "stroke-dasharray":v === 0 ? "" : "3 4"}, s);
     el("text", {x:x0-8, y:Y(v)+4, fill:C.muted, "text-anchor":"end", "font-size":12, "font-family":"Inter,Arial"}, s, v / 1000 + " k");
   });
-  el("path", {d:"M" + vals.map((v, i) => X(i) + " " + Y(v)).join(" L") + ` L${X(12)} ${Y(0)} L${X(0)} ${Y(0)} Z`, fill:"rgba(242,183,5,.35)"}, s);
-  el("polyline", {points:vals.map((v, i) => X(i) + "," + Y(v)).join(" "), fill:"none", stroke:"#1b1712", "stroke-width":4, "stroke-linejoin":"round"}, s);
+  el("path", {d:"M" + vals.map((v, i) => X(i) + " " + Y(v)).join(" L") + ` L${X(12)} ${Y(0)} L${X(0)} ${Y(0)} Z`, fill:"rgba(242,183,5,.35)", class:"fade", style:"animation-delay:.8s"}, s);
+  el("polyline", {points:vals.map((v, i) => X(i) + "," + Y(v)).join(" "), fill:"none", stroke:"#1b1712", "stroke-width":4, "stroke-linejoin":"round", pathLength:1, class:"draw"}, s);
   vals.forEach((v, i) => {
-    el("circle", {cx:X(i), cy:Y(v), r:i === 3 ? 9 : 5, fill:i === 3 ? C.tomato : C.mustard, stroke:"#1b1712", "stroke-width":2}, s);
+    el("circle", {cx:X(i), cy:Y(v), r:i === 3 ? 9 : 5, fill:i === 3 ? C.tomato : C.mustard, stroke:"#1b1712", "stroke-width":2, class:"pop", style:`animation-delay:${0.15 + i * 0.085}s`}, s);
     el("text", {x:X(i), y:y0+H+22, fill:C.muted, "text-anchor":"middle", "font-size":11, "font-family":"Inter,Arial"}, s, mois[i]);
   });
-  el("text", {x:X(12)-4, y:Y(56502)-14, fill:C.cream, "text-anchor":"end", "font-size":14, "font-weight":700, "font-family":"Inter,Arial"}, s, "56 500 €");
+  el("text", {x:X(12)-4, y:Y(56502)-14, fill:C.cream, "text-anchor":"end", "font-size":14, "font-weight":700, "font-family":"Inter,Arial", class:"fade", style:"animation-delay:1.2s"}, s, "56 500 €");
   el("text", {x:x0+6, y:Y(0)-8, fill:C.tomato, "font-size":12, "font-family":"Inter,Arial"}, s, "0 €");
 })();
 
@@ -1024,10 +1056,10 @@ stacked("barRessources", "legRessources", [
   el("text", {x:P+S/2, y:372, fill:C.muted, "text-anchor":"middle", "font-size":13, "font-family":"Inter,Arial"}, s, "Expérience de jeu →");
   el("text", {x:16, y:10+S/2, fill:C.muted, "text-anchor":"middle", "font-size":13, "font-family":"Inter,Arial", transform:`rotate(-90 16 ${10+S/2})`}, s, "Qualité de la cuisine →");
   const pts = [["Bars sportifs",0.18,0.52,C.muted],["EVA (VR, Sérignan)",0.8,0.14,C.muted],["Xtreme Bowling",0.5,0.46,C.muted],["Fast-foods",0.1,0.25,C.muted],["Chez soi + livraison",0.62,0.34,C.muted],["COMBO",0.82,0.85,C.mustard]];
-  pts.forEach(([n, x, y, col]) => {
-    const cx = P + x * S, cy = 10 + S - y * S, me = n === "COMBO";
-    el("circle", {cx, cy, r:me ? 14 : 8, fill:me ? C.tomato : "#c7b79f", stroke:"#1b1712", "stroke-width":2}, s);
-    el("text", {x:cx + (x > 0.55 ? -14 : 14), y:cy + 5, fill:me ? C.tomato : C.cream, "text-anchor":x > 0.55 ? "end" : "start", "font-size":me ? 18 : 13, "font-weight":me ? 700 : 500, "font-family":me ? "Anton,Impact" : "Inter,Arial"}, s, n);
+  pts.forEach(([n, x, y, col], k) => {
+    const cx = P + x * S, cy = 10 + S - y * S, me = n === "COMBO", d = `animation-delay:${0.25 + k * 0.12 + (me ? 0.2 : 0)}s`;
+    el("circle", {cx, cy, r:me ? 14 : 8, fill:me ? C.tomato : "#c7b79f", stroke:"#1b1712", "stroke-width":2, class:"pop", style:d}, s);
+    el("text", {x:cx + (x > 0.55 ? -14 : 14), y:cy + 5, fill:me ? C.tomato : C.cream, "text-anchor":x > 0.55 ? "end" : "start", "font-size":me ? 18 : 13, "font-weight":me ? 700 : 500, "font-family":me ? "Anton,Impact" : "Inter,Arial", class:"fade", style:d}, s, n);
   });
 })();
 
@@ -1064,9 +1096,48 @@ const toSec = t => { const [m, s] = (t || "0:0").split(":").map(Number); return 
 const mmss = s => (s < 0 ? "−" : "") + String(Math.floor(Math.abs(s) / 60)).padStart(2, "0") + ":" + String(Math.abs(s) % 60).padStart(2, "0");
 const titleOf = sl => (sl.querySelector("h2,h1")?.innerText || "").replace(/\s+/g, " ");
 
+// ---------- Apparitions : ordre des éléments (--i) et chiffres qui défilent ----------
+document.querySelectorAll(".body, .grid, .swot, .menu, .week, .timeline, tbody, .legend, .slide.cover").forEach(p => [...p.children].forEach((c, k) => c.style.setProperty("--i", k)));
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NUM = /\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
+function fmtLike(m, k){
+  const sep = (m.match(/[ \u00a0\u202f]/) || [" "])[0], dec = (m.split(",")[1] || "").length;
+  const v = parseFloat(m.replace(/[ \u00a0\u202f]/g, "").replace(",", ".")) * k;
+  const [a, b] = v.toFixed(dec).split(".");
+  return a.replace(/\B(?=(\d{3})+(?!\d))/g, sep) + (b ? "," + b : "");
+}
+function countUp(sl){
+  if (REDUCED) return;
+  sl.querySelectorAll(".big, .count").forEach(e => {
+    const nodes = [], w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { const n = w.currentNode; if (n._txt === undefined) n._txt = n.data; n.data = n._txt; if (/\d/.test(n._txt)) nodes.push(n); }
+    if (!nodes.length) return;
+    const id = e._cu = (e._cu || 0) + 1, t0 = performance.now() + 150, dur = 900;
+    const step = now => {
+      if (e._cu !== id) return;
+      const p = Math.max(0, Math.min(1, (now - t0) / dur)), k = 1 - Math.pow(1 - p, 3);
+      nodes.forEach(n => { n.data = p < 1 ? n._txt.replace(NUM, m => fmtLike(m, k)) : n._txt; });
+      if (p < 1) requestAnimationFrame(step);
+    };
+    step(performance.now());
+  });
+}
+const prog = document.getElementById("prog");
+let leaveTimer = 0, shown = -1;
 function show(i){
+  const prev = shown;
   cur = Math.max(0, Math.min(slides.length - 1, i));
-  slides.forEach((s, k) => s.classList.toggle("active", k === cur));
+  if (cur !== prev) {
+    const dx = cur >= prev ? "46px" : "-46px";
+    clearTimeout(leaveTimer);
+    slides.forEach(s => s.classList.remove("leaving"));
+    if (prev >= 0) { const old = slides[prev]; old.style.setProperty("--dx", dx); old.classList.add("leaving"); leaveTimer = setTimeout(() => old.classList.remove("leaving"), REDUCED ? 0 : 560); }
+    slides.forEach((s, k) => s.classList.toggle("active", k === cur));
+    slides[cur].style.setProperty("--dx", dx);
+    slides[cur].classList.toggle("newpart", prev >= 0 && PARTIE_DE[cur] !== PARTIE_DE[prev]);
+    countUp(slides[cur]); shown = cur;
+  }
+  prog.style.width = ((cur + 1) / slides.length * 100) + "%";
   const sl = slides[cur];
   notesBox.innerHTML = `<div class="who">Diapo ${cur+1} · Orateur : ${nameOf(sl.dataset.who || "")} · ≈ ${sl.dataset.time || ""}</div><div style="color:var(--mustard);font-weight:700;margin-bottom:8px">${clesOf(sl).join("  ·  ")}</div>` + noteOf(sl).map(p => `<p style="margin:6px 0">${p}</p>`).join("");
   counter.textContent = `${cur+1} / ${slides.length}`;
@@ -1213,6 +1284,10 @@ function blob(radius, y) {
 
 /* ---------- Outils communs ---------- */
 const DARK = 0x3a3530, WOOD = 0xc89a64, METAL = 0xb9bec4, WHITE = 0xffffff;
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const easeOut = x => 1 - Math.pow(1 - clamp01(x), 3);
+const easeBack = x => { x = clamp01(x); return 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2); };
+const sc0 = k => Math.max(0.001, k);   // échelle jamais nulle (matrices inversibles)
 const at = (o, x, y, z) => (o.position.set(x, y, z), o);
 const msh = (geo, c) => new THREE.Mesh(geo, toon(c));
 const ik = (geo, c, t = 0.03) => inked(geo, toon(c), t);
@@ -1369,8 +1444,9 @@ function buildHero(host) {
   host.closest(".slide").addEventListener("mousemove", e => {
     const r = host.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - 0.5; my = (e.clientY - r.top) / r.height - 0.5;
   });
-  return t => {
-    burger.rotation.y = t * 0.45; burger.position.y = -0.9 + Math.sin(t * 1.4) * 0.08;
+  return (t, ta = 99) => {
+    burger.scale.setScalar(1.15 * sc0(easeBack(ta / 0.8))); pad.scale.setScalar(sc0(easeBack((ta - 0.2) / 0.7))); ball.scale.setScalar(sc0(easeBack((ta - 0.35) / 0.7)));
+    burger.rotation.y = t * 0.45 + (1 - easeOut(ta / 1.2)) * 3; burger.position.y = -0.9 + Math.sin(t * 1.4) * 0.08;
     pad.position.y = 1.75 + Math.sin(t * 1.1 + 1) * 0.15; pad.rotation.z = 0.25 + Math.sin(t * 0.9) * 0.12;
     ball.position.y = 1.5 + Math.sin(t * 1.2 + 2.2) * 0.15; ball.rotation.x = 0.2 + t * 0.6;
     cam.position.x += (mx * 2.2 - cam.position.x) * 0.05; cam.position.y += (2.2 - my * 1.5 - cam.position.y) * 0.05; cam.lookAt(0, 0.3, 0);
@@ -1624,12 +1700,13 @@ function buildPlan(host) {
     ["Comptoir · 8 places", 6.0, 2.0, 1.3], ["Cuisine", 7.6, 2.9, -3.0], ["WC dont PMR", 4.0, 1.9, -3.8], ["Entrée", 5.6, 1.2, 6.2]]
     .map(([txt, x, y, z]) => { const d = document.createElement("div"); d.className = "lbl3d"; d.textContent = txt; host.appendChild(d); return [d, new THREE.Vector3(x, y, z)]; });
   const v = new THREE.Vector3();
-  return t => {
-    if (host.dataset.t) t = +host.dataset.t;                    // angle figé (tests)
-    const a = 0.3 + Math.sin(t * 0.22) * 0.38;
-    cam.position.set(Math.sin(a) * 22.6, 18.6, Math.cos(a) * 22.6); cam.lookAt(0.4, -0.9, 0.1);
+  return (t, ta = 99) => {
+    if (host.dataset.t) { t = +host.dataset.t; ta = 99; }        // angle figé (tests)
+    const k = easeOut(ta / 1.4), a = 0.3 + Math.sin(t * 0.22) * 0.38 + (1 - k) * 0.6, z = 1 + (1 - k) * 0.35;
+    cam.position.set(Math.sin(a) * 22.6 * z, 18.6 * (1 + (1 - k) * 0.2), Math.cos(a) * 22.6 * z); cam.lookAt(0.4, -0.9, 0.1);
     renderer.render(scene, cam);
-    labels.forEach(([d, p]) => { v.copy(p).project(cam); d.style.left = ((v.x + 1) / 2 * 100) + "%"; d.style.top = ((1 - v.y) / 2 * 100) + "%"; });
+    labels.forEach(([d, p], j) => { v.copy(p).project(cam); d.style.left = ((v.x + 1) / 2 * 100) + "%"; d.style.top = ((1 - v.y) / 2 * 100) + "%";
+      d.style.opacity = clamp01((ta - 0.9 - j * 0.06) / 0.35); });
   };
 }
 
@@ -1735,14 +1812,21 @@ function buildDeco(host) {
     const g = new THREE.Group(); scene.add(g);
     cam.position.set(0, 5, 10); cam.lookAt(0, 0, 0);       // vue plus plongeante : on voit le dessus des marches
     scene.children.forEach(l => { if (l.isDirectionalLight) l.position.set(1, 10, 1.5); });   // lumière d'en haut : le dessus plus clair que l'avant
-    [COL.mustard, COL.tomato, COL.green].forEach((c, i) => { const h = 0.26 * (i + 1); g.add(at(block(3.78, h, 1.0, c), (i - 1) * 3.78, h / 2, 0)); });
-    g.add(at(ik(new THREE.CylinderGeometry(0.025, 0.025, 0.62, 10), COL.ink), 5.0, 0.78 + 0.31, 0));
+    const steps = [COL.mustard, COL.tomato, COL.green].map((c, i) => { const h = 0.26 * (i + 1), sg = new THREE.Group();
+      sg.position.x = (i - 1) * 3.78; sg.add(at(block(3.78, h, 1.0, c), 0, h / 2, 0)); g.add(sg); return sg; });
+    const flagG = new THREE.Group(); flagG.position.set(5.0, 0.78, 0); g.add(flagG);
+    flagG.add(at(ik(new THREE.CylinderGeometry(0.025, 0.025, 0.62, 10), COL.ink), 0, 0.31, 0));
     const fl = new THREE.Shape(); fl.moveTo(0, 0); fl.lineTo(0.46, -0.13); fl.lineTo(0, -0.26); fl.lineTo(0, 0);
-    g.add(at(ik(new THREE.ExtrudeGeometry(fl, { depth: 0.03, bevelEnabled: false }), COL.mustard, 0.015), 5.02, 1.38, 0));
+    flagG.add(at(ik(new THREE.ExtrudeGeometry(fl, { depth: 0.03, bevelEnabled: false }), COL.mustard, 0.015), 0.02, 0.6, 0));
     const p = makePerson({ shirt: COL.card, legs: [[0.4, -0.1], [-0.35, -0.5]], arms: [[-0.4, 0.08, 0.2], [0.4, 0.08, 0.3]] });
-    p.scale.setScalar(0.4); p.rotation.y = -Math.PI / 2; g.add(at(p, -2.6, 0.26, 0.1));
+    p.rotation.y = -Math.PI / 2; g.add(at(p, -2.6, 0.26, 0.1));
     g.position.y = -0.574;
-    return () => renderer.render(scene, cam);
+    return (t, ta = 99) => {
+      steps.forEach((sg, i) => { sg.scale.y = sc0(easeBack((ta - 0.1 - i * 0.18) / 0.6)); });
+      p.scale.setScalar(0.4 * sc0(easeBack((ta - 0.45) / 0.5))); p.position.y = 0.26 * steps[0].scale.y;
+      flagG.scale.setScalar(sc0(easeBack((ta - 0.8) / 0.5)));
+      renderer.render(scene, cam);
+    };
   }
   const items = DECOS[kind].map(([name, px]) => {
     const inner = ICONS[name](), box = new THREE.Box3().setFromObject(inner);
@@ -1751,8 +1835,9 @@ function buildDeco(host) {
     inner.scale.setScalar(s); inner.position.set(-c.x * s, -c.y * s, -c.z * s);
     const piv = new THREE.Group(); piv.add(inner); piv.position.x = (px - Wd / 2) / u; scene.add(piv); return piv;
   });
-  return t => {
-    items.forEach((p, i) => { p.rotation.y = Math.sin(t * 0.7 + i * 1.3) * 0.45; p.position.y = Math.sin(t * 1.4 + i) * 0.035; });
+  return (t, ta = 99) => {
+    items.forEach((p, i) => { const s = easeBack((ta - 0.15 - i * 0.1) / 0.55); p.scale.setScalar(sc0(s));
+      p.rotation.y = Math.sin(t * 0.7 + i * 1.3) * 0.45 + (1 - clamp01(s)) * 2; p.position.y = Math.sin(t * 1.4 + i) * 0.035; });
     renderer.render(scene, cam);
   };
 }
@@ -1794,7 +1879,8 @@ function buildFacade(host) {
   g.add(at(makePerson({ shirt: COL.mustard, legs: [[0.32, -0.1], [-0.28, -0.4]], arms: [[-0.3, 0.08, 0.2], [0.3, 0.08, 0.3]] }), 0.9, 0, 1.35, -Math.PI / 2 - 0.4));
   g.add(at(makePerson({ shirt: COL.green, legs: [[-0.25, -0.35], [0.3, -0.1]], arms: [[0.3, 0.08, 0.3], [-0.3, 0.08, 0.2]] }), -0.1, 0, 1.6, -Math.PI / 2 - 0.2));
   g.add(blob(4.2, 0.01));
-  return t => { g.rotation.y = -0.3 + Math.sin(t * 0.35) * 0.28; renderer.render(scene, cam); };
+  return (t, ta = 99) => { const k = easeBack(ta / 1.0); g.scale.setScalar(sc0(0.55 + 0.45 * k)); g.position.y = -1.2 * (1 - easeOut(ta / 0.9));
+    g.rotation.y = -0.3 + Math.sin(t * 0.35) * 0.28 - (1 - easeOut(ta / 1.2)) * 1.2; renderer.render(scene, cam); };
 }
 
 /* ---------- Boucle : seules les scènes de la diapo affichée sont rendues ---------- */
@@ -1808,11 +1894,15 @@ try {
   document.querySelectorAll(".deco3d").forEach(h => {
     try { scenes.push([h, buildDeco(h)]); } catch (e) { console.warn("Décor 3D ignoré :", e.message); h.remove(); }
   });
-  scenes.forEach(([, draw]) => draw(0));   // premier rendu (utile pour l'export PDF)
+  scenes.forEach(([, draw]) => draw(0, 99));   // premier rendu, état final (utile pour l'export PDF)
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const t0 = performance.now();
   const loop = () => {
     const t = (performance.now() - t0) / 1000;
-    for (const [host, draw] of scenes) if (host.closest(".slide").classList.contains("active")) draw(t);
+    for (const sc of scenes) {
+      if (sc[0].closest(".slide").classList.contains("active")) { if (!sc.on) { sc.on = true; sc.t0 = t; } sc[1](t, calme ? 99 : t - sc.t0); }
+      else sc.on = false;
+    }
     requestAnimationFrame(loop);
   };
   loop();
