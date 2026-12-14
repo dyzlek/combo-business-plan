@@ -52,7 +52,7 @@ PERSONNEL = {
 INVESTISSEMENTS = {
     "Travaux et aménagement": (42000, 10),
     "Équipement cuisine": (18000, 5),
-    "12 postes PC gaming + 6 espaces consoles + écran géant": (27400, 3),
+    "12 postes PC gaming + 6 espaces consoles + 2 casques VR + écran géant": (27400, 3),
     "Mobilier (fauteuils, tables, comptoir)": (10000, 5),
     "Logiciels, site web, licences": (3600, 3),
     "Dépôt de garantie (3 mois de loyer)": (7200, 0),

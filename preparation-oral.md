@@ -10,7 +10,7 @@ Restaurant et salle de jeux vidéo, avec les grands matchs sur écran géant (li
 - [ ] Si possible, faire un **petit questionnaire** (Google Forms, 30 personnes de la classe ou de l'entourage) avec des questions du type « Viendriez-vous ? », « Combien de fois par mois ? », « Combien dépenseriez-vous ? ». Placez ensuite **un** chiffre à l'oral, sur la diapo 14.
 - [ ] Vérifier sur leurs sites les cases « ~ » de la diapo 16 pour **EVA Béziers** et **Xtreme Bowling**. Ce sont des estimations.
 - [ ] **Animations 3D** (couverture et maquette du bar, diapo 6) : three.js est intégré dans `diaporama.html`, donc elles marchent **sans internet**. Sans internet, seules les polices changent un peu. Si l'ordinateur n'a pas de carte graphique compatible, le plan 2D s'affiche à la place. En dernier recours, présentez avec le .pptx ou le PDF.
-- [ ] **Répéter deux fois avec la vue présentateur** (touche **P**, dans Chrome ou Edge). Elle affiche en grand qui parle (rouge : Nicolas, vert : Dylan) et les **mots-clés** de la diapo. Elle prévient en rouge quand c'est au tour de l'autre (« Relais »). Elle indique si vous êtes **en avance ou en retard** par rapport au repère de la diapo. Le texte complet reste caché sous « Texte complet » : à lire seulement en cas de trou.
+- [ ] **Répéter deux fois avec la vue présentateur** (touche **P**, dans Chrome ou Edge). Elle affiche en grand qui parle (rouge : Nicolas, vert : Dylan) et les **mots-clés** de la diapo. Les boutons **A+ / A−** (ou les touches + et −) agrandissent ou réduisent le texte, et la taille est gardée. Elle prévient en rouge quand c'est au tour de l'autre (« Relais »). Elle indique si vous êtes **en avance ou en retard** par rapport au repère de la diapo. Le texte complet reste caché sous « Texte complet » : à lire seulement en cas de trou.
 - [ ] **Le jour J :** cliquez sur « Chrono à 0 » au moment où vous commencez. Parlez à partir des mots-clés, pas du texte. Regardez le jury, pas l'écran.
 
 ## 2. Qui parle quand (environ 20 minutes)
@@ -35,7 +35,7 @@ Touches pendant l'oral : flèches ou clic pour avancer, **N** pour afficher les 
 | CAF (argent dégagé par l'activité) | 33 700 € | 63 300 € | 79 200 € |
 | Remboursements (banque + prêts d'honneur) | 18 400 € | 19 000 € | 19 600 € |
 
-- **Besoin de financement : 150 000 €**, soit 115 200 € d'investissements et 34 800 € de trésorerie de départ. Il se compose de 42 000 € de travaux, 27 400 € de matériel de jeu, 18 000 € de cuisine, 10 000 € de mobilier, 17 800 € pour le reste (dépôt de garantie, stock, logiciels, ouverture) et 34 800 € de trésorerie de départ.
+- **Besoin de financement : 150 000 €**, soit 115 200 € d'investissements et 34 800 € de trésorerie de départ. Il se compose de 42 000 € de travaux, 27 400 € de matériel de jeu (12 PC, 6 consoles, 2 casques de réalité virtuelle autonomes, écran géant), 18 000 € de cuisine, 10 000 € de mobilier, 17 800 € pour le reste (dépôt de garantie, stock, logiciels, ouverture) et 34 800 € de trésorerie de départ.
 - **Financement :**
   - 20 000 € d'apports (10 000 € par associé) ;
   - 30 000 € de prêts d'honneur à 0 % sur 5 ans, soit 500 € par mois ;
@@ -53,7 +53,7 @@ Tous les calculs se trouvent dans `calculs_financiers.py`. Si vous changez une h
 
 - **Agencement du local** (diapo 6, maquette 3D) : 18 × 10 m, vitrine et entrée côté rue.
   - 12 postes PC en deux rangées dos à dos, et 6 salons consoles séparés par des cloisons (canapé + écran).
-  - Salle de 32 places (8 tables de 4) face à l'écran géant, et des mange-debout en vitrine.
+  - Salle de 32 places (8 tables de 4) face à l'écran géant, et une salle de réalité virtuelle vitrée contre la vitrine (2 casques, environ 2 × 2,3 m par joueur), visible depuis la rue.
   - Bar de 8 tabourets avec la caisse.
   - Cuisine fermée (plancha, friteuse, hotte, frigo, plonge, passe vers le bar), réserve, 2 WC dont 1 accessible PMR.
   - Soit environ **70 places assises**.
@@ -82,7 +82,7 @@ Tous les calculs se trouvent dans `calculs_financiers.py`. Si vous changez une h
 ## 5. Questions probables du jury, et réponses
 
 **« Pourquoi Béziers ? »**
-C'est une ville d'environ 81 500 habitants, avec une clientèle étudiante et une forte culture du rugby et du football. Nous n'y avons pas trouvé de lieu qui associe jeux vidéo et restauration : les offres les plus proches sont la réalité virtuelle (EVA) et le bowling avec laser game (Xtreme Bowling, à Villeneuve-lès-Béziers). Les loyers commerciaux y sont aussi plus bas qu'à Montpellier, où il existe déjà des bars gaming.
+C'est une ville d'environ 81 500 habitants, avec une clientèle étudiante et une forte culture du rugby et du football. Nous n'y avons pas trouvé de lieu qui associe jeux vidéo et restauration : les offres les plus proches sont la réalité virtuelle (EVA, à Sérignan, juste à côté) et le bowling avec laser game (Xtreme Bowling, à Villeneuve-lès-Béziers). Les loyers commerciaux y sont aussi plus bas qu'à Montpellier, où il existe déjà des bars gaming.
 
 
 **« Pourquoi vous plutôt qu'un bar classique ou une salle LAN ? »**
@@ -92,7 +92,13 @@ Ils font une seule chose. Nous sommes les seuls à réunir le jeu, une vraie cui
 C'est une moyenne sur l'année : environ 30 au début et 70 en fin d'année, pour environ 70 places ouvertes 9 heures par jour. Notre seuil est de 46. Et même à 40 clients par jour, nous avons un plan (voir la diapo 24).
 
 **« Comment avez-vous fixé vos prix ? »**
-Nous nous sommes alignés sur le marché. Une heure en salle de jeu coûte généralement entre 4 et 6 €, et un burger « fait maison » entre 10 et 14 €. Nous restons accessibles pour les étudiants grâce au mardi à −20 %.
+Nous nous sommes alignés sur le marché. Dans les bars gaming, l'heure coûte en général entre 3 et 8 € selon le matériel : à 6 €, nous sommes au milieu. Le pass soirée à 18 € coûte le prix de 3 heures, pour toute la soirée (au moins 4 heures, de 19 h à la fermeture). La réalité virtuelle à 12 € la demi-heure coûte environ deux fois moins cher qu'EVA, à Sérignan (environ 20 € la session de 40 min en arène). Un burger « fait maison » coûte entre 10 et 14 €. Nous restons accessibles pour les étudiants grâce au mardi à −20 %.
+
+**« Vous avez monté vos prix, pourquoi le chiffre d'affaires ne change pas ? »**
+Par prudence. Le prévisionnel garde une dépense de jeu de 6 € HT par visite, calculée avec les anciens prix. La hausse n'est pas ajoutée au chiffre d'affaires : si les clients jouent autant qu'avant, c'est une marge de sécurité en plus.
+
+**« Et la réalité virtuelle ? »**
+Une petite salle vitrée de 2 casques autonomes, contre la vitrine : elle attire l'œil depuis la rue, et un écran montre aux autres clients ce que voient les joueurs. Les casques et leurs accessoires (environ 1 500 €) sont compris dans les 27 400 € de matériel de jeu. Ses recettes sont comptées dans la dépense de jeu moyenne, sans hausse du chiffre d'affaires. Ce n'est pas une arène comme EVA : c'est une activité en plus, pour essayer.
 
 **« Que se passe-t-il si vous faites deux fois moins de clients ? »**
 L'entreprise ne serait pas viable en l'état, et nous ne le cachons pas. Nous réduirions les horaires d'ouverture, les associés baisseraient leur salaire et nous miserions davantage sur les privatisations, qui sont réservées à l'avance. Le seuil de rentabilité est l'indicateur que nous suivrons chaque semaine.
@@ -151,7 +157,7 @@ Les PC et les consoles sont amortis sur 3 ans. L'argent que dégage l'activité 
 **« Deux mois de trésorerie, ce n'est pas un peu juste ? On conseille souvent trois mois. »**
 Nos 34 800 € couvrent deux mois de **toutes** les charges, salaires compris. Au point le plus bas, il reste encore 24 400 €. Et si la banque le demande, nous pouvons négocier un différé de remboursement sur les premiers mois.
 
-**« Dans votre soirée type, le groupe dépense 30 € par personne. Pourquoi 21,50 € en moyenne ? »**
+**« Dans votre soirée type, le groupe dépense 33 € par personne (pass 18 € + menu 15 €). Pourquoi 21,50 € en moyenne ? »**
 La soirée type montre un client qui reste toute la soirée. Beaucoup viennent seulement jouer une heure, ou seulement manger : la moyenne de 21,50 € TTC tient compte de tout le monde.
 
 **« Pourquoi les banques vous suivraient-elles ? »**
