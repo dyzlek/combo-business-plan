@@ -35,7 +35,7 @@ Touches pendant l'oral : flèches ou clic pour avancer, **N** pour afficher les 
 | CAF (argent dégagé par l'activité) | 33 700 € | 63 300 € | 79 200 € |
 | Remboursements (banque + prêts d'honneur) | 18 400 € | 19 000 € | 19 600 € |
 
-- **Investissement total : 150 000 €.** Il se compose de 42 000 € de travaux, 27 400 € de matériel de jeu, 18 000 € de cuisine, 10 000 € de mobilier, 17 800 € pour le reste (dépôt de garantie, stock, logiciels, ouverture) et 34 800 € de trésorerie de départ.
+- **Besoin de financement : 150 000 €**, soit 115 200 € d'investissements et 34 800 € de trésorerie de départ. Il se compose de 42 000 € de travaux, 27 400 € de matériel de jeu, 18 000 € de cuisine, 10 000 € de mobilier, 17 800 € pour le reste (dépôt de garantie, stock, logiciels, ouverture) et 34 800 € de trésorerie de départ.
 - **Financement :**
   - 20 000 € d'apports (10 000 € par associé) ;
   - 30 000 € de prêts d'honneur à 0 % sur 5 ans, soit 500 € par mois ;
@@ -120,7 +120,7 @@ Planning type d'une semaine :
 | Cuisinier (37 h) | repos | 16 h – 23 h 30 | 16 h – 23 h 30 | 16 h – 23 h 30 | 16 h – 23 h 30 | 16 h – 23 h 30 |
 | Nicolas (président, cuisine) | cuisine 17 h – 23 h | après-midi : carte courte (frites, desserts, milkshakes) | gestion | gestion | après-midi : anniversaires | après-midi |
 | Dylan (DG, salle) | salle | salle | salle | salle + tournoi | salle | salle |
-| Animateur-barman (35 h) | 17 h – 23 h | 14 h – 20 h | 17 h – 23 h | 18 h – 1 h | 18 h – 1 h | repos |
+| Animateur-barman (35 h) | 14 h – 23 h | 14 h – 20 h | 17 h – 23 h | 18 h – 1 h | 18 h – 1 h | repos |
 
 L'après-midi, la carte est courte et préparée à l'avance. Le soir, aux heures des repas, le cuisinier est là cinq jours sur six, et Nicolas le remplace le mardi et pendant ses congés. Nicolas suit lui aussi la formation hygiène obligatoire.
 
