@@ -4,7 +4,7 @@
 
 JOURS_OUVERTS = 300                      # 50 semaines x 6 jours (fermé le lundi)
 VISITES_PAR_JOUR = [50, 60, 66]          # fréquentation moyenne : année 1, 2, 3
-PANIER_HT = {"jeu": 6.0, "food": 9.0, "boissons": 4.0}   # par visite (~21,5 € TTC)
+PANIER_HT = {"jeu": 7.5, "food": 9.0, "boissons": 4.0}   # par visite (~23,3 € TTC)
 PRIVATISATIONS_PAR_MOIS = [3, 5, 6]
 PRIX_PRIVATISATION_HT = 600
 TOURNOIS_PAR_AN = [24, 32, 40]
