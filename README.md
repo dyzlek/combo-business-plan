@@ -13,6 +13,8 @@ Business plan de l'oral d'entrepreneuriat (14 décembre), par Nicolas Rapuzzi-Pi
 | `COMBO_business_plan.pdf` | La même chose en PDF. |
 | `antiseche.pdf` | 3 pages à imprimer : le déroulé minute par minute, les chiffres par cœur, les réponses au jury. |
 | `preparation-oral.md` | La fiche de préparation complète : qui parle quand, hypothèses, questions probables. |
+| `consignes/consigne-du-cours.md` | La consigne officielle de l'oral. |
+| `consignes/notes-de-cours.md` | Les notes prises en cours (bilan, facteurs clés de succès, objectifs marketing, 4P…). |
 | `calculs_financiers.py` | Tous les calculs (CA, compte de résultat, seuil, trésorerie, scénario prudent, bilan). `python calculs_financiers.py` |
 
 ## Qui parle
