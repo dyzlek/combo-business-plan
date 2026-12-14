@@ -53,7 +53,7 @@ Tous les calculs se trouvent dans `calculs_financiers.py`. Si vous changez une h
 
 - **Agencement du local** (diapo 6, maquette 3D) : 18 × 10 m, vitrine et entrée côté rue.
   - 12 postes PC en deux rangées dos à dos, et 6 salons consoles séparés par des cloisons (canapé + écran).
-  - Salle de 32 places (8 tables de 4) face à l'écran géant, et une salle de réalité virtuelle vitrée contre la vitrine (2 casques, environ 2 × 2,3 m par joueur), visible depuis la rue.
+  - Salle de 32 places (8 tables de 4) face à l'écran géant, et une salle de réalité virtuelle vitrée contre la vitrine (2 casques autonomes, sans câble, un tapis de jeu d'environ 2 × 2,3 m par joueur), visible depuis la rue. Au-dessus de chaque porte, un écran montre aux autres clients ce que voit le joueur.
   - Bar de 8 tabourets avec la caisse.
   - Cuisine fermée (plancha, friteuse, hotte, frigo, plonge, passe vers le bar), réserve, 2 WC dont 1 accessible PMR.
   - Soit environ **70 places assises**.
