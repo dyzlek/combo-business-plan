@@ -1,4 +1,4 @@
-# COMBO : bar à jeux vidéo et restauration à Béziers
+# COMBO : restaurant et salle de jeux vidéo à Béziers
 
 Business plan de l'oral d'entrepreneuriat (14 décembre), par Nicolas Rapuzzi-Pisarczyk et Dylan Belledent.
 

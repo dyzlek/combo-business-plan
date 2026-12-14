@@ -33,6 +33,11 @@ CHARGES_FIXES = {
     "CFE": [0, 600, 700],
 }
 
+# Charge ponctuelle de l'année 1, payée avec le financement de départ (déjà comptée dans les besoins) :
+# elle pèse sur le résultat de l'année 1 mais pas sur la trésorerie mensuelle, ni sur le seuil (charges récurrentes).
+LANCEMENT = "Soirée et campagne d'ouverture"
+PONCTUEL = [4000, 0, 0]
+
 # Personnel : (salaire net mensuel par année, coefficient coût employeur / net)
 PERSONNEL = {
     "Associé gérant (président)": ([1500, 1800, 2000], 1.8),
@@ -56,7 +61,7 @@ INVESTISSEMENTS = {
 }
 TRESORERIE_DEPART = 34800               # ~2 mois de charges fixes
 APPORTS = 20000                          # 2 associés x 10 000 €
-PRET_HONNEUR = 30000                     # 0 %, 5 ans (1,5 x l'apport)
+PRET_HONNEUR = 30000                     # prêts personnels aux associés (0 %, 5 ans), apportés en compte courant ; la société rembourse le compte courant 500 €/mois
 PRET_BANCAIRE = 100000                   # 7 ans
 TAUX_BANQUE = 0.045
 
@@ -114,7 +119,7 @@ def main():
         var = variables(d)
         fixes = sum(x[a] for x in CHARGES_FIXES.values())
         perso = sum(n[a] * 12 * c for n, c in PERSONNEL.values())
-        ebe = ca - var - fixes - perso
+        ebe = ca - var - fixes - perso - PONCTUEL[a]
         rex = ebe - amort
         rcai = rex - interets[a]
         base = rcai + deficit_report
@@ -170,7 +175,7 @@ def scenario_prudent(baisse=0.20, mois_reduction=6):
     ca = sum(d.values()); fixes = sum(x[0] for x in CHARGES_FIXES.values())
     perso = sum(n[0] * 12 * c for n, c in PERSONNEL.values())
     amort = sum(v_ / d_ for v_, d_ in INVESTISSEMENTS.values() if d_)
-    rcai = ca - variables(d) - fixes - perso - amort - interets[0] - perte
+    rcai = ca - variables(d) - fixes - perso - PONCTUEL[0] - amort - interets[0] - perte
     economie_mois = sum(n[0] * c for k, (n, c) in PERSONNEL.items() if "Associé" in k) / 2
     print(f"\nSCENARIO PRUDENT : marge perdue {perte:,.0f}  resultat sans mesure {rcai:,.0f}"
           f"  avec mesure {rcai + economie_mois*mois_reduction:,.0f} (economie {economie_mois:,.0f} €/mois)")
@@ -187,23 +192,23 @@ def scenario_prudent(baisse=0.20, mois_reduction=6):
 def bilan():
     """Bilan simplifié en fin d'année 1, 2, 3 (aucun dividende, IS payé l'année suivante, BFR nul)."""
     amortissables = sum(v for v, d in INVESTISSEMENTS.values() if d)
-    autres = sum(v for v, d in INVESTISSEMENTS.values() if not d)       # dépôt, stock, lancement
+    autres = sum(v for k, (v, d) in INVESTISSEMENTS.items() if not d and k != LANCEMENT)   # dépôt, stock
     amort = sum(v / d for v, d in INVESTISSEMENTS.values() if d)
     m, interets, capital = tableau_emprunt()
     tre, cumul, reste_banque, is_du = TRESORERIE_DEPART, 0, PRET_BANCAIRE, 0
     for a in range(3):
         v, d = ca_annee(a)
         ca = sum(d.values())
-        ebe = ca - variables(d) - sum(x[a] for x in CHARGES_FIXES.values()) - sum(n[a] * 12 * c for n, c in PERSONNEL.values())
+        ebe = ca - variables(d) - sum(x[a] for x in CHARGES_FIXES.values()) - sum(n[a] * 12 * c for n, c in PERSONNEL.values()) - PONCTUEL[a]
         rcai = ebe - amort - interets[a]
         imp = impot(rcai)
-        tre += ebe - interets[a] - capital[a] - PRET_HONNEUR / 5 - is_du
+        tre += ebe + PONCTUEL[a] - interets[a] - capital[a] - PRET_HONNEUR / 5 - is_du
         is_du = imp; cumul += rcai - imp; reste_banque -= capital[a]
         honneur = PRET_HONNEUR - PRET_HONNEUR / 5 * (a + 1)
         actif = [amortissables - amort * (a + 1), autres, tre]
         passif = [APPORTS, cumul, reste_banque, honneur, is_du]
-        print(f"\nBILAN fin annee {a+1}: ACTIF immo nettes {actif[0]:,.0f} | depot+stock+lancement {actif[1]:,.0f} | tresorerie {actif[2]:,.0f} = {sum(actif):,.0f}")
-        print(f"   PASSIF capital {passif[0]:,.0f} | resultats cumules {passif[1]:,.0f} | banque {passif[2]:,.0f} | pret honneur {passif[3]:,.0f} | IS a payer {passif[4]:,.0f} = {sum(passif):,.0f}")
+        print(f"\nBILAN fin annee {a+1}: ACTIF immo nettes {actif[0]:,.0f} | depot+stock {actif[1]:,.0f} | tresorerie {actif[2]:,.0f} = {sum(actif):,.0f}")
+        print(f"   PASSIF capital {passif[0]:,.0f} | resultats cumules {passif[1]:,.0f} | banque {passif[2]:,.0f} | comptes courants (prets d honneur) {passif[3]:,.0f} | IS a payer {passif[4]:,.0f} = {sum(passif):,.0f}")
 
 
 if __name__ == "__main__":
